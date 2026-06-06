@@ -1,0 +1,66 @@
+### Create Mailing List
+POST http://localhost:8080/lists
+Content-Type: application/json
+
+{
+  "name": "Tech News"
+}
+
+###
+
+### Get Mailing Lists
+GET http://localhost:8080/lists
+
+###
+
+### Create Subscriber
+POST http://localhost:8080/subscribers
+Content-Type: application/json
+
+{
+  "email": "dejan@example.com",
+  "name": "Dejan",
+  "status": "PENDING",
+  "mailingList": {
+    "id": 1
+  }
+}
+
+###
+
+### Get Subscribers
+GET http://localhost:8080/subscribers
+
+###
+
+### Confirm Subscriber
+POST http://localhost:8080/subscribers/1/confirm
+
+###
+
+### Create Campaign
+POST http://localhost:8080/campaigns
+Content-Type: application/json
+
+{
+  "title": "Summer Sale",
+  "status": "DRAFT",
+  "mailingList": {
+    "id": 1
+  }
+}
+
+###
+
+### Get Campaigns
+GET http://localhost:8080/campaigns
+
+###
+
+### Send Campaign
+POST http://localhost:8080/campaigns/2/send
+
+###
+
+### Get Campaigns Again
+GET http://localhost:8080/campaigns
